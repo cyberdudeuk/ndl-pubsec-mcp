@@ -14,6 +14,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createServer } from "../dist/server.js";
 import { renderGuide } from "./site/guide-sections.mjs";
 import { ECO_CSS, ECO_JS, loadEcosystem, renderEcosystem } from "./site/ecosystem.mjs";
+import { STACK_CSS } from "./site/stack-table.mjs";
 import { renderExtras } from "./site/extra-sections.mjs";
 import { renderSpotlight, SPOTLIGHT } from "./site/spotlight.mjs";
 import { searchApis, API_SOURCES } from "../dist/lib/apis.js";
@@ -93,7 +94,7 @@ for (const [k, ex] of Object.entries(examples)) {
 
 // The page template, styles and script are inputs too, so a change to any of them changes the build id (defect D-013).
 // The validator source is an input too, because the page bundles it.
-const TEMPLATE_FILES = ["tools/build-site.mjs", "tools/site/site.css", "tools/site/site.js", "tools/site/guide-sections.mjs", "tools/site/guide.json", "tools/site/ecosystem.mjs", "tools/catalogue-staleness.mjs", "tools/site/extra-sections.mjs", "tools/site/spotlight.mjs", "tools/site/related-apis.mjs", "tools/site/assist.js", "tools/site/ask-rank.js", "src/data/exchanges.json", "tools/site/ecosystem.json", "src/generated/api-catalogue.json", "src/data/api-sources-extra.json", "src/data/servers.json"];
+const TEMPLATE_FILES = ["tools/build-site.mjs", "tools/site/site.css", "tools/site/site.js", "tools/site/guide-sections.mjs", "tools/site/guide.json", "tools/site/ecosystem.mjs", "tools/site/stack-table.mjs", "tools/catalogue-staleness.mjs", "tools/site/extra-sections.mjs", "tools/site/spotlight.mjs", "tools/site/related-apis.mjs", "tools/site/assist.js", "tools/site/ask-rank.js", "src/data/exchanges.json", "tools/site/ecosystem.json", "src/generated/api-catalogue.json", "src/data/api-sources-extra.json", "src/data/servers.json"];
 const eco = loadEcosystem({ apiCount: API_SOURCES.catalogue.count });
 const guide = JSON.parse(read("tools/site/guide.json"));
 const inputs = JSON.stringify({ v: pkg.version, tools, standards, conf, live, federation, openItems, releases, examples, model: rules.generatedFrom.commit, validator: read("src/lib/mem.ts"), glossary, adrs, defects, template: TEMPLATE_FILES.map(read) });
@@ -102,7 +103,7 @@ const buildId = `${pkg.name}@${pkg.version}+${createHash("sha256").update(inputs
 // --- assets ---
 mkdirSync(join(root, "docs", "assets"), { recursive: true });
 rmSync(join(root, "docs", "assets", "govuk-frontend.min.css"), { force: true });
-writeFileSync(join(root, "docs/assets/site.css"), read("tools/site/site.css") + "\n/* ecosystem view (tools/site/ecosystem.mjs) */" + ECO_CSS);
+writeFileSync(join(root, "docs/assets/site.css"), read("tools/site/site.css") + "\n/* ecosystem view (tools/site/ecosystem.mjs) */" + ECO_CSS + "\n/* stacked prose tables (tools/site/stack-table.mjs) */" + STACK_CSS);
 writeFileSync(join(root, "docs/assets/site.js"), read("tools/site/site.js") + "\n// ecosystem view (tools/site/ecosystem.mjs)\n" + ECO_JS + "\n// search or ask this page (tools/site/ask-rank.js, tools/site/assist.js)\n" + read("tools/site/ask-rank.js") + "\n" + read("tools/site/assist.js"));
 // The browser checker runs the server's own compiled validator with the rules inlined, because the page's
 // Content-Security-Policy allows no fetches. Anything the transform misses stops the build.
@@ -557,8 +558,8 @@ ${openItems.map((o) => `        <article class="card" data-text="${lower(o.id, o
       ${head2("defects")}
       <p class="lead">Every defect found gets a check that would catch it again, and every check is proved to fail on a broken copy of the repository (${term("Vaccination", "vaccination")}). The check suite never shrinks.</p>
       ${filterBox("defect-list", "Search the defects")}
-      <div class="table-wrap"><table><caption>Defect register</caption><thead><tr><th scope="col">Id</th><th scope="col">Defect</th><th scope="col">Check</th><th scope="col">Status</th></tr></thead><tbody id="defect-list">
-${defects.map((d) => `<tr data-text="${lower(d.id, d.defect, d.check, d.status)}"><th scope="row">${esc(d.id)}</th><td>${esc(strip(d.defect))}</td><td>${esc(strip(d.check))}</td><td>${esc(d.status)}</td></tr>`).join("\n")}
+      <div class="table-wrap"><table class="table--stack"><caption>Defect register</caption><thead><tr><th scope="col">Id</th><th scope="col">Defect</th><th scope="col">Check</th><th scope="col">Status</th></tr></thead><tbody id="defect-list">
+${defects.map((d) => `<tr data-text="${lower(d.id, d.defect, d.check, d.status)}"><th scope="row">${esc(d.id)}</th><td data-label="Defect">${esc(strip(d.defect))}</td><td data-label="Check">${esc(strip(d.check))}</td><td data-label="Status">${esc(d.status)}</td></tr>`).join("\n")}
       </tbody></table></div>
       <p class="empty" hidden>No defect matches.</p>
     </section>
@@ -630,7 +631,8 @@ h1 { font-size: 26px; margin: 0 0 6px; } a { color: var(--brand); } .meta { colo
 .scroll-x, .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } caption { text-align: left; font-weight: 700; padding: 8px 0; }
 th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; font-size: 14px; color: var(--ink-2); }
-${ECO_CSS}`;
+${ECO_CSS}
+${STACK_CSS}`;
   const hash = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
   const page = `<!DOCTYPE html>
 <html lang="en-GB">

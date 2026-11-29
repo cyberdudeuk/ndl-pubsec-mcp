@@ -434,3 +434,14 @@ dialog.ask::backdrop { background: rgb(10 14 30 / 55%); }
 .eco__edge.is-on path { stroke: var(--brand); stroke-width: 2; }
 .eco__about { min-height: 3em; margin: 10px 0 14px; color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { .eco__node > rect, .eco__edge path { transition: none; } }
+
+/* stacked prose tables (tools/site/stack-table.mjs) */
+@media (min-width: 601px) { .table--stack td { min-width: 9rem; } }
+@media (max-width: 600px) {
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tr, .table--stack th[scope="row"], .table--stack td { display: block; width: auto; }
+  .table--stack tr { border-top: 1px solid var(--line); padding: 10px 0; }
+  .table--stack tbody tr:first-child { border-top: 0; }
+  .table--stack th[scope="row"], .table--stack td { border-top: 0; border-bottom: 0; padding: 4px 14px; overflow-wrap: anywhere; }
+  .table--stack td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+}

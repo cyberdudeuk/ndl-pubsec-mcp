@@ -26,12 +26,12 @@ AUDIT = r"""() => {
  const lum = c => { let m = c.match(/[\d.]+/g); if(!m) return null; let [r,g,b,a] = m.map(Number); if (c.startsWith('color(srgb')) { r*=255; g*=255; b*=255; } if (a===0) return null;
    const f = v => { v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4) }; return {L:0.2126*f(r)+0.7152*f(g)+0.0722*f(b), a: a===undefined?1:a}; };
  const bgOf = el => { for (let e=el; e; e=e.parentElement) { const cs=getComputedStyle(e); if (cs.backgroundImage!=='none') return 'image'; const l=lum(cs.backgroundColor); if (l && l.a>0.9) return l.L; } return lum(getComputedStyle(document.body).backgroundColor).L; };
- const out = {contrast:[], overflow:[], clipped:[], overlap:[]};
+ const out = {contrast:[], overflow:[], clipped:[], overlap:[], crushed:[]};
  const W = document.documentElement.clientWidth;
  // D-050, D-051: the page itself must never scroll sideways. Element checks below skip visually hidden text, which
  // is how an absolutely positioned label escaped the spotlight strip and made the page 4,508 px wide.
  if (document.documentElement.scrollWidth > W + 1) out.overflow.push('page scrollWidth=' + document.documentElement.scrollWidth + ' > ' + W);
- const els = [...document.querySelectorAll('body *')].filter(e => { const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>0 && r.height>0 && cs.visibility!=='hidden' && !e.closest('[hidden],details:not([open]) > :not(summary),.visually-hidden,svg') });
+ const els = [...document.querySelectorAll('body *')].filter(e => { const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>0 && r.height>0 && cs.visibility!=='hidden' && !e.closest('[hidden],details:not([open]) > :not(summary),.visually-hidden,svg') && !/rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(getComputedStyle(e.closest('thead') || e).clip) });
  for (const e of els) {
    const r = e.getBoundingClientRect();
    if (r.right > W + 1 && !e.closest('.table-wrap,pre,[role=tablist],.sp-track')) out.overflow.push((e.id||e.className||e.tagName)+' right='+Math.round(r.right));
@@ -42,6 +42,15 @@ AUDIT = r"""() => {
      if (cr < (big?3:4.5)) out.contrast.push(`${cr.toFixed(2)} ${e.tagName}.${e.className} "${e.textContent.trim().slice(0,40)}"`); }
    if (cs.overflow==='hidden' && (e.scrollWidth>e.clientWidth+2) && !(r.width<=1 && r.height<=1)) out.clipped.push(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0,30)}"`);
  }
+ // D-055: a table that fits by squeezing (not one that scrolls sideways on purpose) must leave every column wide enough
+ // for its longest ordinary word; at 320 px every defect description was being broken mid-word
+ const ctx = document.createElement('canvas').getContext('2d');
+ for (const t of document.querySelectorAll('main table')) { const w = t.closest('.table-wrap'); if (!w || t.getBoundingClientRect().width === 0 || t.scrollWidth > w.clientWidth + 1) continue;
+   for (const c of t.querySelectorAll('tbody td')) { const txt = c.textContent.trim(); const cr = c.getBoundingClientRect(); if (txt.length <= 40 || cr.width === 0) continue;
+     const cs = getComputedStyle(c); ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+     const inner = cr.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+     const word = txt.split(/\s+/).filter(x => x.length <= 20).reduce((a, b) => ctx.measureText(b).width > ctx.measureText(a).width ? b : a, '');
+     if (ctx.measureText(word).width > inner + 1) { out.crushed.push(`${t.caption ? t.caption.textContent.trim().slice(0,40) : 'table'}: "${word}" does not fit its ${Math.round(inner)} px column`); break; } } }
  // overlapping text blocks: leaf text elements in main whose boxes intersect
  const leaves = els.filter(e => e.closest('main') && [...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()) && !e.closest('.chart,.map,.tour-panel'));
  const boxes = leaves.map(e=>[e,e.getBoundingClientRect()]);
@@ -102,7 +111,7 @@ def main() -> int:
             page.locator("footer").screenshot(path=str(OUT / f"footer-{key}.png"))
             found = {k: sorted({x for r in results for x in r[k]}) for k in results[0]}
             contrast = [c for c in found["contrast"] if not (c.split()[1] == "SPAN." and float(c.split()[0]) >= 3)]
-            for label, items in [("script error", errors), ("contrast", contrast), ("wider than screen", found["overflow"]), ("clipped", found["clipped"])]:
+            for label, items in [("script error", errors), ("contrast", contrast), ("wider than screen", found["overflow"]), ("clipped", found["clipped"]), ("crushed table", found["crushed"])]:
                 failures += [f"{key} {label}: {x}" for x in items]
             review += [f"{key} overlap (check by eye): {x}" for x in found["overlap"]]
             page.close()
@@ -115,7 +124,7 @@ def main() -> int:
             eco.hover('.eco__node[data-node="api-catalogue"]')
             eco_found = eco.evaluate(AUDIT.replace("e.closest('main') &&", "e.closest('main') && !e.closest('.eco') &&"))
             eco.screenshot(path=str(OUT / f"ecosystem-page-{key}.png"), full_page=True)
-            for label, items in [("script error", eco_errors), ("contrast", eco_found["contrast"]), ("wider than screen", eco_found["overflow"]), ("clipped", eco_found["clipped"])]:
+            for label, items in [("script error", eco_errors), ("contrast", eco_found["contrast"]), ("wider than screen", eco_found["overflow"]), ("clipped", eco_found["clipped"]), ("crushed table", eco_found["crushed"])]:
                 failures += [f"ecosystem.html {key} {label}: {x}" for x in items]
             eco.close()
         browser.close()
