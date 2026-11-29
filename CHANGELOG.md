@@ -10,6 +10,8 @@
 
 ### Fixed
 
+- vitest moves from 5.1.0 to 5.1.2, replacing Dependabot #43 (5.1.1). That pull request could never build: a merge of `main` into it kept both sides of a conflict in `package.json` and `package-lock.json`, so neither was valid JSON and `npm ci` reported the lockfile as missing. 5.1.1 itself cannot be installed alongside its optional peer at 5.1.2. Check C-47 now fails on a manifest or lockfile that does not parse, keeps conflict markers, lists a dependency twice or disagrees with the other (D-054).
+- On a phone, the defect register and the component table no longer squeeze each column to a few letters, breaking words mid-way: below 600 px each row becomes a card with its column names shown, and above it no column is narrower than its words. The visual inspection now fails when a word does not fit its column, and check C-48 keeps both tables stacking (D-055).
 - The website no longer changes from one day to the next: it said how many days before the build the API catalogue was pinned, so every pull request built on a later day failed "docs up to date" (Dependabot #42 and #43). It now gives the pin date (D-053, check C-46).
 - The website listed ADR 0002 ("one official repository, one personal experiment") without saying that ADR 0006 superseded its wording. A superseded ADR is now labelled wherever it is listed, and check C-42 keeps it that way, with a negative test.
 - `api_search` now reads both files of the government API catalogue and holds 269 APIs instead of 231, including DWP's 48 (D-044, check C-37). The ecosystem diagram's API count now comes from the data.

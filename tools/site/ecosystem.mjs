@@ -49,11 +49,11 @@ export function renderEcosystem(eco, { esc, iconPaths, idPrefix = "eco" }) {
 <text id="${idPrefix}-key" class="eco__key" x="24" y="52">Solid lines exist today; dashed lines are proposed. Select a component to open it.</text>
 <rect class="eco__estate" x="24" y="182" width="712" height="276" rx="12"/><text class="eco__group" x="720" y="200" text-anchor="end">${esc(eco.groups.estate)}</text>
 ${edges}${nodes}</svg>`;
-  const rows = eco.nodes.map((n) => `<tr><th scope="row"><a href="${esc(n.url)}">${esc(n.name)}</a>${(n.links ?? []).map(([t, u]) => ` · <a href="${esc(u)}">${esc(t)}</a>`).join("")}</th><td>${esc(eco.groups[n.group])}</td><td>${esc(n.about)}</td><td>${eco.edges.filter((e) => e.from === n.id).map((e) => `${esc(byId[e.to].name)}${e.label ? ` (${esc(e.label)})` : ""}${e.proposed ? ", proposed" : ""}`).join("; ") || "–"}</td></tr>`).join("");
+  const rows = eco.nodes.map((n) => `<tr><th scope="row"><a href="${esc(n.url)}">${esc(n.name)}</a>${(n.links ?? []).map(([t, u]) => ` · <a href="${esc(u)}">${esc(t)}</a>`).join("")}</th><td data-label="Kind">${esc(eco.groups[n.group])}</td><td data-label="What it is">${esc(n.about)}</td><td data-label="Feeds">${eco.edges.filter((e) => e.from === n.id).map((e) => `${esc(byId[e.to].name)}${e.label ? ` (${esc(e.label)})` : ""}${e.proposed ? ", proposed" : ""}`).join("; ") || "–"}</td></tr>`).join("");
   return `<div class="eco-wrap" data-eco>
 <div class="scroll-x" role="region" aria-label="Ecosystem diagram, scrolls sideways on small screens" tabindex="0">${svg}</div>
 <p class="eco__about" id="${idPrefix}-about" aria-live="polite">Hover over or focus a component to see what it is and what it connects to.</p>
-<div class="table-wrap" role="region" aria-labelledby="${idPrefix}-cap" tabindex="0"><table><caption id="${idPrefix}-cap">The components, what each is, and what it feeds (as of ${esc(eco.asOf)})</caption><thead><tr><th scope="col">Component</th><th scope="col">Kind</th><th scope="col">What it is</th><th scope="col">Feeds</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="table-wrap" role="region" aria-labelledby="${idPrefix}-cap" tabindex="0"><table class="table--stack"><caption id="${idPrefix}-cap">The components, what each is, and what it feeds (as of ${esc(eco.asOf)})</caption><thead><tr><th scope="col">Component</th><th scope="col">Kind</th><th scope="col">What it is</th><th scope="col">Feeds</th></tr></thead><tbody>${rows}</tbody></table></div>
 </div>`;
 }
 

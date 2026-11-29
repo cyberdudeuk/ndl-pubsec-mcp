@@ -369,6 +369,24 @@ describe("page structure (D-025)", () => {
     expect(breakFile("tools/visual_inspect.py", ", (320, \"light\")]", "]").join()).toMatch(/C-44 .*320 px/);
   });
 
+  it("C-47 catches a manifest or lockfile a merge left broken (D-054)", () => {
+    // The exact damage found on Dependabot PR #43: both sides of a conflict kept, no comma between them
+    const dup = '"typescript-eslint": "8.72.2",\n    "vitest": "5.1.1"\n    "typescript-eslint": "8.73.0",\n    "vitest": "5.1.2"';
+    expect(breakFile("package.json", /"typescript-eslint": "[^"]+",\s*"vitest": "[^"]+"/, dup).join()).toMatch(/C-47 package\.json: not valid JSON/);
+    // Same, but with the comma: JSON.parse accepts it and quietly keeps the second version
+    expect(breakFile("package.json", /"typescript-eslint": "[^"]+",\s*"vitest": "[^"]+"/, dup.replace('"5.1.1"\n', '"5.1.1",\n')).join()).toMatch(/C-47 package\.json: vitest is listed twice in devDependencies/);
+    expect(breakFile("package.json", '"vitest": "5.1.2"', '"vitest": "5.1.3"').join()).toMatch(/C-47 package-lock\.json: devDependencies vitest is 5\.1\.2 but package\.json says 5\.1\.3/);
+    expect(breakFile("package-lock.json", '"lockfileVersion": 3,', '<<<<<<< HEAD\n  "lockfileVersion": 3,\n=======\n  "lockfileVersion": 3,\n>>>>>>> main').join()).toMatch(/C-47 package-lock\.json: merge conflict markers/);
+  });
+
+  it("C-48 catches a prose table that would crush on a phone (D-055)", () => {
+    expect(breakFile("docs/index.html", '<table class="table--stack"><caption>Defect register', "<table><caption>Defect register").join()).toMatch(/C-48 docs\/index\.html: table "Defect register" lacks table--stack/);
+    expect(breakFile("docs/index.html", /<td data-label="Status">/, "<td>").join()).toMatch(/C-48 docs\/index\.html: 1 cell\(s\) in "Defect register" have no data-label/);
+    expect(breakFile("docs/ecosystem.html", /<td data-label="Kind">/, "<td>").join()).toMatch(/C-48 docs\/ecosystem\.html: 1 cell\(s\) in "The components"/);
+    expect(breakFile("docs/assets/site.css", "@media (max-width: 600px) {\n  .table--stack thead", "@media (max-width: 1px) {\n  .table--stack thead").join()).toMatch(/C-48 docs\/assets\/site\.css: the stacking rule/);
+    expect(breakFile("docs/ecosystem.html", "@media (max-width: 600px) {\n  .table--stack thead", "@media print {\n  .table--stack thead").join()).toMatch(/C-48 docs\/ecosystem\.html: the stacking rule/);
+  });
+
   it("C-46 catches a page that reads today's date (D-053)", () => {
     expect(breakFile("tools/site/guide-sections.mjs", "(pinned ${esc(apiSources.catalogue.commitDate)}; refreshed monthly)", "(${Math.floor((Date.now() - 0) / 86400000)} days; refreshed monthly)").join()).toMatch(/C-46 tools\/site\/guide-sections/);
   });

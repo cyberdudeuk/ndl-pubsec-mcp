@@ -143,7 +143,9 @@ export function checkRepo(root) {
   {
     const pc = existsSync(join(root, "publiccode.yml")) ? readFileSync(join(root, "publiccode.yml"), "utf8") : "";
     const cff = existsSync(join(root, "CITATION.cff")) ? readFileSync(join(root, "CITATION.cff"), "utf8") : "";
-    const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
+    // A broken package.json is reported by C-47; here it must not crash the whole run (D-054)
+    let version = "(package.json unreadable, see C-47)";
+    try { version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version; } catch { /* C-47 reports it */ }
     const cffLic = [...cff.matchAll(/^\s+-\s+([A-Za-z0-9.-]+)\s*$/gm)].map((m) => m[1]).filter((x) => /^(MIT|CC-BY-4\.0|Apache-2\.0|OGL-UK-3\.0)$/.test(x));
     if (!pc) problems.push("C-41 publiccode.yml: missing, so the launchpad cannot check this project's card against its licence");
     else {
@@ -190,6 +192,54 @@ export function checkRepo(root) {
   for (const f of ["tools/build-site.mjs", ...readdirSync(join(root, "tools", "site")).filter((x) => /\.mjs$/.test(x)).map((x) => `tools/site/${x}`)]) {
     const t = readFileSync(join(root, f), "utf8");
     if (/new Date\(\s*\)|Date\.now\(|catalogueStaleness\([^,()]*\)/.test(t)) problems.push(`C-46 ${f}: the page reads today's date, so docs/index.html changes every day and "docs up to date" fails; use a date from the data`);
+  }
+  // C-47 (defect D-054): the package manifest and lockfile survive a merge intact: both parse, neither keeps
+  // conflict markers, no dependency is listed twice (JSON.parse keeps the last silently) and the lockfile's
+  // root agrees with package.json, so `npm ci` cannot fail with a misleading "no package-lock.json" error
+  {
+    const raw = {};
+    for (const f of ["package.json", "package-lock.json"]) {
+      raw[f] = existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "";
+      if (/^(<{7}|={7}|>{7})( |$)/m.test(raw[f])) problems.push(`C-47 ${f}: merge conflict markers left in the file`);
+      try { JSON.parse(raw[f]); } catch (e) { problems.push(`C-47 ${f}: not valid JSON (${e.message}); a merge left it broken`); }
+    }
+    for (const block of ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]) {
+      const m = raw["package.json"].match(new RegExp(`"${block}"\\s*:\\s*\\{([^{}]*)\\}`));
+      if (!m) continue;
+      const names = [...m[1].matchAll(/"([^"]+)"\s*:/g)].map((x) => x[1]);
+      for (const n of new Set(names.filter((n, i) => names.indexOf(n) !== i))) problems.push(`C-47 package.json: ${n} is listed twice in ${block}`);
+    }
+    try {
+      const pkg = JSON.parse(raw["package.json"]);
+      const lockRoot = JSON.parse(raw["package-lock.json"]).packages?.[""] ?? {};
+      for (const block of ["dependencies", "devDependencies"]) {
+        const want = pkg[block] ?? {}, got = lockRoot[block] ?? {};
+        for (const n of new Set([...Object.keys(want), ...Object.keys(got)])) {
+          if (want[n] !== got[n]) problems.push(`C-47 package-lock.json: ${block} ${n} is ${got[n] ?? "missing"} but package.json says ${want[n] ?? "nothing"}; run npm install`);
+        }
+      }
+    } catch { /* parse failures are reported above */ }
+  }
+  // C-48 (defect D-055): prose tables stack on narrow screens. The defect register and the component table carry
+  // table--stack, every cell in such a table names its column (the label shown above it when stacked), and both
+  // published stylesheets include the stacking rule
+  {
+    const pages = { "docs/index.html": ["Defect register", "The components"], "docs/ecosystem.html": ["The components"] };
+    for (const [f, captions] of Object.entries(pages)) {
+      const html = existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "";
+      for (const cap of captions) {
+        const m = html.match(new RegExp(`<table([^>]*)><caption[^>]*>${cap}[\\s\\S]*?</table>`));
+        if (!m) { problems.push(`C-48 ${f}: table "${cap}" not found`); continue; }
+        if (!/class="[^"]*\btable--stack\b/.test(m[1])) problems.push(`C-48 ${f}: table "${cap}" lacks table--stack, so it crushes to a few letters a column on a phone`);
+        const unlabelled = [...m[0].matchAll(/<td(?![^>]*\bdata-label=")[^>]*>/g)].length;
+        if (unlabelled) problems.push(`C-48 ${f}: ${unlabelled} cell(s) in "${cap}" have no data-label, so their stacked card would show a value with no name`);
+      }
+    }
+    const css = existsSync(join(root, "docs/assets/site.css")) ? readFileSync(join(root, "docs/assets/site.css"), "utf8") : "";
+    const eco = existsSync(join(root, "docs/ecosystem.html")) ? readFileSync(join(root, "docs/ecosystem.html"), "utf8") : "";
+    for (const [f, t] of [["docs/assets/site.css", css], ["docs/ecosystem.html", eco]]) {
+      if (!/@media \(max-width: 600px\) \{\s*\.table--stack thead/.test(t)) problems.push(`C-48 ${f}: the stacking rule for prose tables is missing`);
+    }
   }
   // C-06 (defect D-006): every defect in the register names an existing check
   const reg = existsSync(join(root, "docs", "defect-register.md")) ? readFileSync(join(root, "docs", "defect-register.md"), "utf8") : "";
@@ -460,5 +510,5 @@ if (isMain) {
     console.error(`\n${problems.length} repository check(s) failed`);
     process.exit(1);
   }
-  console.log("repository checks passed (C-01 to C-46)");
+  console.log("repository checks passed (C-01 to C-48)");
 }

@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+a4a2fec19890",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+c73ea43431a7",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -3165,6 +3165,22 @@
       "schema:name": "D-053",
       "schema:description": "Dependabot pull requests #42 and #43 failed \"docs up to date\": the committed page said the API catalogue was pinned \"18 days before this page was built\", and a rebuild six days later said 24",
       "ndl:check": "The page states the pin date instead; C-46 fails if a site template reads today's date",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-055",
+      "@type": "schema:Thing",
+      "schema:name": "D-055",
+      "schema:description": "At 320 px the defect register squeezed each column to 50–80 px, so every description broke mid-word, a few letters a line; the component table did the same at 390 px, and at desktop widths the Status column split \"dq-commons\" in two",
+      "ndl:check": "Prose tables stack into one labelled card per row below 600 px, with a minimum cell width above it; the visual inspection now fails when a column is narrower than its longest ordinary word; C-48 checks both tables keep the stacking class, labels and rule",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-054",
+      "@type": "schema:Thing",
+      "schema:name": "D-054",
+      "schema:description": "Dependabot pull request #43 (vitest 5.1.1) failed every build with `npm ci` saying there was no package-lock.json, although the file was there",
+      "ndl:check": "#43 replaced by a clean bump to vitest 5.1.2 made from main; C-47 fails if either file does not parse, keeps conflict markers, lists a dependency twice, or disagrees with the other",
       "ndl:status": "Fixed"
     },
     {
