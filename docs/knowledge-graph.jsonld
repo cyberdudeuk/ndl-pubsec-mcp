@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+c73ea43431a7",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+dcb03cd25882",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -3165,6 +3165,14 @@
       "schema:name": "D-053",
       "schema:description": "Dependabot pull requests #42 and #43 failed \"docs up to date\": the committed page said the API catalogue was pinned \"18 days before this page was built\", and a rebuild six days later said 24",
       "ndl:check": "The page states the pin date instead; C-46 fails if a site template reads today's date",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-056",
+      "@type": "schema:Thing",
+      "schema:name": "D-056",
+      "schema:description": "CI on main failed `npm audit` on two advisories: cross-spawn 7.0.6 (critical, run time through the MCP SDK; command injection on Windows) and minimatch 11.0.5 (high, lint only). Dependabot's minimatch security update failed every day with \"security_update_not_possible\"",
+      "ndl:check": "The minimatch override now names 11.0.10, the newest 11.x, and cross-spawn resolves to 7.1.2; `npm audit` reports 0 vulnerabilities. C-11 (CI runs `npm audit --audit-level=low`) caught it and catches it again",
       "ndl:status": "Fixed"
     },
     {
