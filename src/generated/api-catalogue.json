@@ -6,8 +6,8 @@
       "data/catalogue.csv",
       "data/catalogue-from-json-source.csv"
     ],
-    "commit": "b239f159ff4806c3fa3619cfc09cfb93067f62c3",
-    "commitDate": "2026-11-02",
+    "commit": "5940bf254b01cccd4447bd11941d44415c8907c5",
+    "commitDate": "2026-12-03",
     "licence": "© Crown copyright, Open Government Licence v3.0",
     "site": "https://www.api.gov.uk/"
   },
