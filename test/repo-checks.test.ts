@@ -310,8 +310,8 @@ describe("page structure (D-025)", () => {
   });
 
   it("C-32 catches an API catalogue pin too old to call current (O-19)", () => {
-    expect(breakFile("src/generated/api-catalogue.json", '"commitDate": "2026-11-02"', '"commitDate": "2020-01-01"').join()).toMatch(/C-32/);
-    expect(breakFile("src/generated/api-catalogue.json", '"commitDate": "2026-11-02"', '"commitDate": "not a date"').join()).toMatch(/C-32/);
+    expect(breakFile("src/generated/api-catalogue.json", /"commitDate": "[^"]*"/, '"commitDate": "2020-01-01"').join()).toMatch(/C-32/);
+    expect(breakFile("src/generated/api-catalogue.json", /"commitDate": "[^"]*"/, '"commitDate": "not a date"').join()).toMatch(/C-32/);
   });
 
   it("C-33 catches a tool with no job in the page's tool filter (D-040)", () => {
