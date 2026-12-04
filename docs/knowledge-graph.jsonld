@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+47a9396d17e7",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+b1267ec89b46",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -3197,6 +3197,14 @@
       "schema:name": "D-056",
       "schema:description": "`npm audit --audit-level=low` failed on main and on every pull request (9 high, 1 critical), so Dependabot's actions group (#48) could not go green",
       "ndl:check": "C-11 (the CI step `npm audit --audit-level=low`) caught it, as designed after D-016; override raised to 11.0.10, typescript-eslint 8.74.0, cross-spawn 7.1.2",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-057",
+      "@type": "schema:Thing",
+      "schema:name": "D-057",
+      "schema:description": "The monthly \"Refresh API catalogue\" run failed on 4 Dec, so no refresh pull request was opened",
+      "ndl:check": "C-32 test now breaks whatever date is pinned (`/\"commitDate\": \"[^\"]*\"/`); proven by recompiling the 3 Dec catalogue and running `npm run verify` (139 tests pass; the old test fails on the same data)",
       "ndl:status": "Fixed"
     }
   ]
