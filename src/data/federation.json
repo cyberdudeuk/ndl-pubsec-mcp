@@ -8,7 +8,7 @@
       "repository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "manifest": "integrations/ndl-mcp-domain.json",
       "self": true,
-      "description": "Find UK public sector data, APIs and MCP servers, check metadata against xGov MEM, explain open standards and look up business terms with their certification state.",
+      "description": "Find UK public sector data, APIs, MCP servers and candidate critical data assets, see councils' critical data gaps, check metadata against xGov MEM, explain open standards and look up business terms with their certification state.",
       "tools": [
         "catalogue_search",
         "dataset_describe",
@@ -18,7 +18,9 @@
         "domain_list",
         "api_search",
         "server_search",
-        "exchange_search"
+        "exchange_search",
+        "cda_search",
+        "council_gaps"
       ],
       "safety": {
         "read_only": true,

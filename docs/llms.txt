@@ -12,6 +12,8 @@
 - api_search: Find UK public sector APIs
 - server_search: Find MCP servers for UK public sector work
 - exchange_search: Find data exchanges between public sector organisations
+- cda_search: Find candidate critical data assets
+- council_gaps: Find gaps in councils' critical data
 
 ## Prompts (MCP)
 - journey-exchanges: map the data exchanges, APIs and standards behind a journey

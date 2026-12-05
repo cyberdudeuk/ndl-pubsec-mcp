@@ -209,6 +209,43 @@ describe("MCP server", () => {
     expect((all.register as { agreements: number }).agreements).toBeGreaterThan(0);
   });
 
+  it("cda_search returns candidates only, strong first, with filters", async () => {
+    const r = data(await client.callTool({ name: "cda_search", arguments: { query: "universal credit" } }));
+    const list = r.candidates as { level: string; title: string; ownerToSupply: string[]; purposes: string[] }[];
+    expect(list.length).toBeGreaterThan(0);
+    expect(r.note).toMatch(/not designations/);
+    expect(list.every((c) => ["strong candidate", "candidate"].includes(c.level))).toBe(true);
+    const firstOther = list.findIndex((c) => c.level !== "strong candidate");
+    if (firstOther >= 0) expect(list.slice(firstOther).every((c) => c.level !== "strong candidate")).toBe(true);
+    expect(list.every((c) => c.ownerToSupply.every((p) => p.length > 0))).toBe(true);
+    const stats = data(await client.callTool({ name: "cda_search", arguments: { purpose: "P5", level: "strong candidate", limit: 25 } }));
+    expect((stats.candidates as { purposes: string[]; level: string }[]).every((c) => c.purposes.includes("P5") && c.level === "strong candidate")).toBe(true);
+    const risk = data(await client.callTool({ name: "cda_search", arguments: { people_at_risk: true, organisation: "Department for Education" } }));
+    expect((risk.candidates as { peopleAtRisk: string; owner: string }[]).every((c) => c.peopleAtRisk && /education/i.test(c.owner))).toBe(true);
+    expect((r.source as { commit: string }).commit).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it("council_gaps reports a council's gaps, an asset type's coverage, and the list of types", async () => {
+    const types = data(await client.callTool({ name: "council_gaps", arguments: {} }));
+    expect(types.total).toBe(32);
+    const byCode = data(await client.callTool({ name: "council_gaps", arguments: { council: "E06000001" } }));
+    expect((byCode.council as { name: string }).name).toMatch(/Hartlepool/);
+    expect(byCode.expected).toBe((byCode.found as number) + (byCode.missing as number));
+    expect(byCode.note).toMatch(/not missing data/);
+    const care = data(await client.callTool({ name: "council_gaps", arguments: { asset_type: "LA05" } }));
+    expect(care.councilsHolding).toBe((care.councilsShowing as number) + (care.councilsMissing as number));
+    expect(care.councilsMissing as number).toBeGreaterThan(care.councilsShowing as number);
+    const none = await client.callTool({ name: "council_gaps", arguments: { council: "Nowhere Atall" } });
+    expect(none.isError).toBe(true);
+    const bad = await client.callTool({ name: "council_gaps", arguments: { council: "<script>" } });
+    expect(bad.isError).toBe(true);
+  });
+
+  it("the critical data asset catalogue holds no email addresses", async () => {
+    const { CANDIDATES, COUNCILS, ASSET_TYPES } = await import("../src/lib/cda.js");
+    expect(JSON.stringify({ CANDIDATES, COUNCILS, ASSET_TYPES })).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  });
+
   it("metadata_validate refuses a record larger than the limit (D-042)", async () => {
     const big = { title: "x".repeat(110_000) };
     const r = await client.callTool({ name: "metadata_validate", arguments: { record: big } });
