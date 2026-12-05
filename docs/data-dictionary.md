@@ -95,6 +95,37 @@ Inputs and outputs of every tool. Types are JSON types. Every output also carrie
 | exchanges[] | out | array | | `id`, `title`, `journey`, `audience`, `parties[]`, `flows`, `purpose`, `mechanism`, `sharedIdentifiers[]`, `standards[]` (ids for `standard_explain`), `apiQueries[]` (for `api_search`), `scale`, `legalBasis`, `notes`, `sources[]`, `provenance`, `checked` |
 | register | out | object | | Counts from the Digital Economy Act register of information sharing agreements: `agreements`, `byPower`, `byMethod`, `topPairs`, with its `limits` |
 
+## `cda_search`
+
+Source: the Public Sector Data Quality Commons catalogue (`catalogue/` in cyberdudeuk/dq-commons) at a pinned commit, compiled by `tools/compile_cda_catalogue.py` into `src/generated/cda-catalogue.json`. CC BY 4.0, built from Open Government Licence v3.0 data. No contact details or personal data.
+
+| Field | Direction | Type | Rules | Meaning |
+|---|---|---|---|---|
+| query | in | string, optional | 2 to 200 characters | Words to look for; every word must match the start of a word in the title, owner, services, life events or people at risk |
+| organisation | in | string, optional | Letters, digits, spaces and `& ' ( ) , . : -` only; up to 120 characters | Owner name or id (`govuk:<slug>`, `gss:<ONS code>`, `datagovuk:<publisher>`) |
+| purpose | in | enum, optional | `P1` to `P7` | Only candidates for this purpose of the April 2026 guidance |
+| level | in | enum, optional | `strong candidate`, `candidate` | Only this level |
+| people_at_risk | in | boolean, optional | | Only candidates where people could be missed or harmed if the data is wrong |
+| limit | in | integer | 1 to 25, default 10 | How many to return |
+| candidates[] | out | array | | `id`, `title`, `owner`, `ownerId`, `source`, `level`, `purposes[]`, `personalData`, `peopleAtRisk`, `services[]`, `lifeEvents[]`, `evidence`, `ownerToSupply[]` (required metadata only the owner can give) |
+| source | out | object | | The catalogue repository, commit, commit date and licence |
+| note | out | string | | Says these are candidates: only the owner can designate a critical data asset |
+
+## `council_gaps`
+
+Same source as `cda_search`.
+
+| Field | Direction | Type | Rules | Meaning |
+|---|---|---|---|---|
+| council | in | string, optional | Letters, digits, spaces and `& ' ( ) , . -` only; up to 120 characters | Council name (every word must match) or ONS (GSS) code |
+| asset_type | in | string, optional | `LA` and two digits | One council asset type |
+| assetTypes[] | out | array | | With no arguments: `id`, `name`, `purposes[]`, `open` (yes, aggregate, partly or no), `peopleAtRisk` |
+| council, expected, found, missing, gaps[], atRiskGaps | out | | | For one council: the asset types it holds, how many have a record on data.gov.uk, and each gap with who receives it, whether it should ever be open, who is at risk and a GOV.UK source |
+| councilsHolding, councilsShowing, councilsMissing, missingIn[] | out | | | For one asset type: how many councils hold it and how many show it on data.gov.uk |
+| councils[] | out | array | | When a name matches several councils: their codes, to ask again |
+
+A gap is a missing catalogue record on data.gov.uk, not missing data. Much of this data must never be open.
+
 ## `standard_explain`: domain filter
 
 | Field | Direction | Type | Rules | Meaning |

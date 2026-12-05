@@ -6,6 +6,7 @@ import federation from "./data/federation.json" with { type: "json" };
 import servers from "./data/servers.json" with { type: "json" };
 import { API_SOURCES, searchApis } from "./lib/apis.js";
 import { EXCHANGE_ABOUT, EXCHANGE_REGISTER, EXCHANGES, searchExchanges } from "./lib/exchanges.js";
+import { ASSET_TYPES, assetTypeCoverage, CDA_ABOUT, CDA_SOURCE, councilGaps, findCouncils, PURPOSES, searchCandidates } from "./lib/cda.js";
 import bundledVocabulary from "./data/vocabulary.json" with { type: "json" };
 import { CatalogueError, CkanClient, crosswalkToMem, summarise, VERSION, type CkanOptions } from "./lib/ckan.js";
 import { CLASS_NAMES, rules, validateRecord } from "./lib/mem.js";
@@ -34,7 +35,7 @@ function clip(text: string | undefined, n = MAX_TEXT): string | undefined {
 const catalogueHint = (e: CatalogueError) =>
   e.kind === "network" ? "Check the network, or set NDL_MCP_CKAN_BASE to a reachable data.gov.uk API base URL." : undefined;
 
-export const TOOL_NAMES = ["catalogue_search", "dataset_describe", "metadata_validate", "standard_explain", "term_lookup", "domain_list", "api_search", "server_search", "exchange_search"] as const;
+export const TOOL_NAMES = ["catalogue_search", "dataset_describe", "metadata_validate", "standard_explain", "term_lookup", "domain_list", "api_search", "server_search", "exchange_search", "cda_search", "council_gaps"] as const;
 
 /** Ready-made tasks (MCP prompts) that chain the tools above. Each is declarative text: it asks, it does not act. */
 export const PROMPT_NAMES = ["journey-exchanges", "standards-for-a-service", "check-a-catalogue-record"] as const;
@@ -287,6 +288,69 @@ export function createServer(opts: ServerOptions = {}): McpServer {
     async ({ query, party, audience }) => {
       const hits = searchExchanges(query, { party, audience });
       return reply({ ok: true, ...EXCHANGE_ABOUT, query, party, audience, total: hits.length, exchanges: hits, register: EXCHANGE_REGISTER });
+    }
+  );
+
+  server.registerTool(
+    "cda_search",
+    {
+      title: "Find candidate critical data assets",
+      description:
+        "Find candidate critical data assets of the UK public sector, as defined by the April 2026 GOV.UK guidance on identifying and recording critical data assets. Draws on the Public Sector Data Quality Commons catalogue at a pinned commit, inferred from the top 75 services, GOV.UK services and journeys, council statutory data and data.gov.uk. Each result gives the owner, purposes (P1 to P7), whether it is likely to hold personal data, the people who could be missed or harmed if it is wrong, the services and life events it supports, the public evidence and the metadata only the owner can supply. Every result is a candidate: only the owning organisation can designate a critical data asset. Strong candidates come first.",
+      inputSchema: {
+        query: z.string().trim().min(2).max(200).optional().describe("Words to look for, for example 'universal credit', 'flood' or 'care leavers'; leave out to filter only"),
+        organisation: z.string().trim().min(2).max(120).regex(/^[\p{L}\p{N} &'(),.:-]+$/u).optional().describe("Owner name or id, for example 'Department for Education' or 'govuk:hm-revenue-customs'"),
+        purpose: z.enum(["P1", "P2", "P3", "P4", "P5", "P6", "P7"]).optional().describe("Only candidates for this purpose: P1 public service delivery, P2 legislative, legal or contractual, P3 defence, security and resilience, P4 policy, P5 official statistics, P6 public interest, P7 fraud and error"),
+        level: z.enum(["strong candidate", "candidate"]).optional().describe("Only strong candidates, or only the others"),
+        people_at_risk: z.boolean().optional().describe("Only candidates where people could be missed or harmed if the data is wrong"),
+        limit: z.number().int().min(1).max(25).default(10).describe("How many candidates to return (1 to 25)")
+      },
+      annotations: { ...READ_ONLY, openWorldHint: false }
+    },
+    async ({ query, organisation, purpose, level, people_at_risk, limit }) => {
+      const hits = searchCandidates(query, { organisation, purpose, level, peopleAtRisk: people_at_risk });
+      return reply({
+        ok: true,
+        about: CDA_ABOUT,
+        source: CDA_SOURCE,
+        purposes: PURPOSES,
+        query,
+        total: hits.length,
+        strong: hits.filter((c) => c.level === "strong candidate").length,
+        returned: Math.min(hits.length, limit),
+        candidates: hits.slice(0, limit),
+        note: "Candidates, not designations. Only the owning organisation can designate a critical data asset and supply the metadata listed under ownerToSupply."
+      });
+    }
+  );
+
+  server.registerTool(
+    "council_gaps",
+    {
+      title: "Find gaps in councils' critical data",
+      description:
+        "For a UK council (by name or ONS code), list the critical data asset types it holds that have no record on data.gov.uk, and who is at risk when each is missing; or, for one asset type (LA01 to LA32), say how many councils that hold it show it on data.gov.uk. Leave both out to list the asset types. A gap means no catalogue record was found on data.gov.uk, not that the data does not exist; much of this data must never be open, and the gap is a missing metadata record. From the Public Sector Data Quality Commons catalogue at a pinned commit.",
+      inputSchema: {
+        council: z.string().trim().min(2).max(120).regex(/^[\p{L}\p{N} &'(),.-]+$/u).optional().describe("Council name or ONS (GSS) code, for example 'Leeds' or 'E08000035'"),
+        asset_type: z.string().trim().regex(/^LA\d{2}$/i).optional().describe("An asset type id, for example 'LA05' (looked-after children and care leavers)")
+      },
+      annotations: { ...READ_ONLY, openWorldHint: false }
+    },
+    async ({ council, asset_type }) => {
+      const base = { ok: true, source: CDA_SOURCE, note: "A gap is a missing catalogue record on data.gov.uk, not missing data. Councils do not have to follow the critical data asset guidance; this shows where aligning would help." };
+      if (asset_type) {
+        const cov = assetTypeCoverage(asset_type);
+        if (!cov) return failure(`No council asset type ${asset_type}.`, "Call council_gaps with no arguments to list the types.");
+        return reply({ ...base, ...cov });
+      }
+      if (council) {
+        const found = findCouncils(council);
+        const [one] = found;
+        if (!one) return failure(`No council matches "${council}".`, "Try part of the name, or the ONS (GSS) code.");
+        if (found.length > 1) return reply({ ...base, query: council, total: found.length, councils: found.slice(0, 25).map((c) => ({ gss: c.gss, name: c.name, type: c.type, nation: c.nation })), hint: "Several councils match: ask again with the ONS code." });
+        return reply({ ...base, ...councilGaps(one) });
+      }
+      return reply({ ...base, total: ASSET_TYPES.length, assetTypes: ASSET_TYPES.map((t) => ({ id: t.id, name: t.name, purposes: t.purposes, open: t.open, peopleAtRisk: t.peopleAtRisk })) });
     }
   );
 

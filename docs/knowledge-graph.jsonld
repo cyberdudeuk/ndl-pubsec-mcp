@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+63f9ab379db4",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+a3d2ebfa3713",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -46,6 +46,12 @@
         },
         {
           "@id": "ndl:tool/exchange_search"
+        },
+        {
+          "@id": "ndl:tool/cda_search"
+        },
+        {
+          "@id": "ndl:tool/council_gaps"
         }
       ],
       "schema:audience": [
@@ -159,6 +165,20 @@
       "@type": "schema:EntryPoint",
       "schema:name": "exchange_search",
       "schema:description": "Find data exchanges between UK public sector organisations by journey (for example 'register a death', 'claim universal credit', 'set up a limited company'), organisation or identifier. Each result gives the parties, what flows, how, the shared identifiers, the standards involved, the legal basis where known, suggested api_search queries and sources with a provenance label. Also returns counts from the Digital Economy Act register of information sharing agreements. Descriptive only: this server never takes part in an exchange.",
+      "dct:references": []
+    },
+    {
+      "@id": "ndl:tool/cda_search",
+      "@type": "schema:EntryPoint",
+      "schema:name": "cda_search",
+      "schema:description": "Find candidate critical data assets of the UK public sector, as defined by the April 2026 GOV.UK guidance on identifying and recording critical data assets. Draws on the Public Sector Data Quality Commons catalogue at a pinned commit, inferred from the top 75 services, GOV.UK services and journeys, council statutory data and data.gov.uk. Each result gives the owner, purposes (P1 to P7), whether it is likely to hold personal data, the people who could be missed or harmed if it is wrong, the services and life events it supports, the public evidence and the metadata only the owner can supply. Every result is a candidate: only the owning organisation can designate a critical data asset. Strong candidates come first.",
+      "dct:references": []
+    },
+    {
+      "@id": "ndl:tool/council_gaps",
+      "@type": "schema:EntryPoint",
+      "schema:name": "council_gaps",
+      "schema:description": "For a UK council (by name or ONS code), list the critical data asset types it holds that have no record on data.gov.uk, and who is at risk when each is missing; or, for one asset type (LA01 to LA32), say how many councils that hold it show it on data.gov.uk. Leave both out to list the asset types. A gap means no catalogue record was found on data.gov.uk, not that the data does not exist; much of this data must never be open, and the gap is a missing metadata record. From the Public Sector Data Quality Commons catalogue at a pinned commit.",
       "dct:references": []
     },
     {
