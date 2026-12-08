@@ -301,8 +301,8 @@ const html = `<!DOCTYPE html>
   programmingLanguage: "TypeScript",
   description: pkg.description,
   creativeWorkStatus: "Independent prototype, not endorsed",
-  copyrightNotice: "© 2026 Emanuel Silva",
-  copyrightHolder: { "@type": "Person", name: "Emanuel Silva", identifier: "https://orcid.org/0009-0000-5880-7219" },
+  copyrightNotice: "© 2026 cyberdudeuk",
+  copyrightHolder: { "@type": "Person", name: "cyberdudeuk", identifier: "https://orcid.org/0009-0000-5880-7219" },
   contactPoint: { "@type": "ContactPoint", url: CONTACT, contactType: "Contact form" }
 }).replace(/</g, "\\u003c")}</script>
 ${X.searchIndex}
@@ -600,7 +600,7 @@ ${glossary.map((g, i) => `        <div data-text="${lower(g.term, g.meaning)}"${
       <h2>Disclaimer and transparency</h2>
       <p>${esc(STATEMENT)} It gives no legal or policy advice. Catalogue results come from data.gov.uk, and validation from the published xGov MEM model. This software was built with AI coding assistance (Claude Code), and changes are reviewed before they are merged.</p>
       <p><a href="${CONTACT}">Contact form</a> · <a href="${REPO}">Source code</a> · <a href="${REPO}/blob/main/SECURITY.md">Report a security problem</a></p>
-      <p>Code: <a href="${REPO}/blob/main/LICENCE">MIT Licence</a>. Content: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. © 2026 Emanuel Silva. Third-party material keeps its own licence: the xGov MEM model is © Crown copyright under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+      <p>Code: <a href="${REPO}/blob/main/LICENCE">MIT Licence</a>. Content: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. © 2026 cyberdudeuk. Third-party material keeps its own licence: the xGov MEM model is © Crown copyright under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
       <p>Version ${esc(pkg.version)} · updated ${esc(releases[0].date)} · standards checked ${esc(longDate(AS_OF))} · build <code>${esc(buildId)}</code></p>
     </div>
     <div class="foot__codes">
@@ -652,7 +652,7 @@ ${STACK_CSS}`;
 <h1>Ecosystem</h1>
 <p class="meta">NDL PubSec MCP and the estate around it, as of ${esc(eco.asOf)}. ${esc(STATEMENT)}</p>
 ${renderEcosystem(eco, { esc, iconPaths: ICONS, idPrefix: "ecoS" })}
-<footer><p>Generated from <a href="${REPO}/blob/main/tools/site/ecosystem.json">tools/site/ecosystem.json</a> with the <a href="https://cyberdudeuk.github.io/ndl-pubsec-mcp/">project page</a>. <a href="${CONTACT}">Contact form</a>. Content: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. © 2026 Emanuel Silva. Your own project marks are shown for DQ Commons and the DAM playbooks; other organisations' marks are not reproduced. Build <code>${esc(buildId)}</code>.</p></footer>
+<footer><p>Generated from <a href="${REPO}/blob/main/tools/site/ecosystem.json">tools/site/ecosystem.json</a> with the <a href="https://cyberdudeuk.github.io/ndl-pubsec-mcp/">project page</a>. <a href="${CONTACT}">Contact form</a>. Content: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. © 2026 cyberdudeuk. Your own project marks are shown for DQ Commons and the DAM playbooks; other organisations' marks are not reproduced. Build <code>${esc(buildId)}</code>.</p></footer>
 </main>
 <script>${ECO_JS}</script>
 </body>

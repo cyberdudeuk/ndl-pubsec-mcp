@@ -1,4 +1,4 @@
-# ADR 0007: license this repository's own content under CC BY 4.0, © Emanuel Silva
+# ADR 0007: license this repository's own content under CC BY 4.0, © cyberdudeuk
 
 - Status: accepted
 - Date: 20 November 2026
@@ -14,8 +14,8 @@ Crown copyright and OGL go together. The National Archives' guidance is that OGL
 ## Options
 
 1. **Keep Crown copyright and OGL.** Correct if the work was made in the course of the owner's employment; contrary to the owner's rule for non-work content.
-2. **© Emanuel Silva; content under CC BY 4.0; code under MIT.** Correct if the work is the owner's own. CC BY 4.0 is the international licence OGL was designed to be compatible with, so re-users keep the same freedoms.
-3. **© Emanuel Silva; everything under MIT.** Simplest, but MIT is written for software and fits prose and data less well.
+2. **© cyberdudeuk; content under CC BY 4.0; code under MIT.** Correct if the work is the owner's own. CC BY 4.0 is the international licence OGL was designed to be compatible with, so re-users keep the same freedoms.
+3. **© cyberdudeuk; everything under MIT.** Simplest, but MIT is written for software and fits prose and data less well.
 
 ## Decision
 
