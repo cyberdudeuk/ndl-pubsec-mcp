@@ -423,7 +423,7 @@ export function checkRepo(root) {
       if (/Crown|Open Government Licence|OGL/i.test(sentence) && !/xGov MEM|vendor\/xgov-mem|API catalogue|co-cddo\/api-catalogue|Digital Economy Act register/.test(sentence)) problems.push(`C-29 ${where}: "${sentence.trim().slice(0, 80)}" claims Crown copyright or OGL for this repository's own content (ADR 0007)`);
     }
   }
-  if (!/© 2026 Emanuel Silva/.test(ownStatements["README.md"])) problems.push("C-29 README.md: the licence section does not name the copyright holder (ADR 0007)");
+  if (!/© 2026 cyberdudeuk/.test(ownStatements["README.md"])) problems.push("C-29 README.md: the licence section does not name the copyright holder (ADR 0007)");
   if (!/CC-BY-4\.0/.test(ownStatements["CITATION.cff"])) problems.push("C-29 CITATION.cff: the licence list does not include CC-BY-4.0 (ADR 0007)");
   if (page && !/Content: <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">/.test(page)) problems.push("C-29 docs/index.html: the footer does not license content under CC BY 4.0 (ADR 0007)");
   // C-22 (defect D-033): text and background token pairs meet WCAG 2.2 AA contrast in both themes

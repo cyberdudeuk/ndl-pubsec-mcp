@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+a3d2ebfa3713",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+a7bfee3ad04a",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -1757,7 +1757,7 @@
     {
       "@id": "ndl:adr/0007-licence-cc-by",
       "@type": "schema:CreativeWork",
-      "schema:name": "ADR 0007: license this repository's own content under CC BY 4.0, © Emanuel Silva",
+      "schema:name": "ADR 0007: license this repository's own content under CC BY 4.0, © cyberdudeuk",
       "schema:url": "https://github.com/cyberdudeuk/ndl-pubsec-mcp/blob/main/docs/adr/0007-licence-cc-by.md"
     },
     {
