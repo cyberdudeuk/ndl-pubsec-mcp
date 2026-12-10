@@ -7,6 +7,7 @@ import servers from "./data/servers.json" with { type: "json" };
 import { API_SOURCES, searchApis } from "./lib/apis.js";
 import { EXCHANGE_ABOUT, EXCHANGE_REGISTER, EXCHANGES, searchExchanges } from "./lib/exchanges.js";
 import { ASSET_TYPES, assetTypeCoverage, CDA_ABOUT, CDA_SOURCE, councilGaps, findCouncils, PURPOSES, searchCandidates } from "./lib/cda.js";
+import { ANSWERS, DISCLOSURE_BUDGET, gatewaysFor, OUTCOMES, REQUEST_ABOUT, screenNeed } from "./lib/requests.js";
 import bundledVocabulary from "./data/vocabulary.json" with { type: "json" };
 import { CatalogueError, CkanClient, crosswalkToMem, summarise, VERSION, type CkanOptions } from "./lib/ckan.js";
 import { CLASS_NAMES, rules, validateRecord } from "./lib/mem.js";
@@ -35,7 +36,7 @@ function clip(text: string | undefined, n = MAX_TEXT): string | undefined {
 const catalogueHint = (e: CatalogueError) =>
   e.kind === "network" ? "Check the network, or set NDL_MCP_CKAN_BASE to a reachable data.gov.uk API base URL." : undefined;
 
-export const TOOL_NAMES = ["catalogue_search", "dataset_describe", "metadata_validate", "standard_explain", "term_lookup", "domain_list", "api_search", "server_search", "exchange_search", "cda_search", "council_gaps"] as const;
+export const TOOL_NAMES = ["catalogue_search", "dataset_describe", "metadata_validate", "standard_explain", "term_lookup", "domain_list", "api_search", "server_search", "exchange_search", "cda_search", "council_gaps", "request_terms"] as const;
 
 /** Ready-made tasks (MCP prompts) that chain the tools above. Each is declarative text: it asks, it does not act. */
 export const PROMPT_NAMES = ["journey-exchanges", "standards-for-a-service", "check-a-catalogue-record"] as const;
@@ -351,6 +352,33 @@ export function createServer(opts: ServerOptions = {}): McpServer {
         return reply({ ...base, ...councilGaps(one) });
       }
       return reply({ ...base, total: ASSET_TYPES.length, assetTypes: ASSET_TYPES.map((t) => ({ id: t.id, name: t.name, purposes: t.purposes, open: t.open, peopleAtRisk: t.peopleAtRisk })) });
+    }
+  );
+
+  server.registerTool(
+    "request_terms",
+    {
+      title: "Look up the shared terms for brokering a data request",
+      description:
+        "Shared terms for brokering a request for UK public sector data: how a request ends (match, near miss, gap or held), the legal gateways that let data move with links to legislation.gov.uk, the purposes P1 to P7, and the grades of answer that can be given without handing over records. Give a purpose to list only the gateways that can serve it. Give a need in words to screen it: a need that touches sensitive data (health, benefits, crime, children, tax and similar) is placed in the sensitive tier, where nothing is disclosed until a lawful basis is shown. A reference only: it brokers nothing, asks no data holder and is not legal advice.",
+      inputSchema: {
+        section: z.enum(["outcomes", "gateways", "purposes", "answers"]).optional().describe("Return only this part; leave out for all"),
+        purpose: z.enum(["P1", "P2", "P3", "P4", "P5", "P6", "P7"]).optional().describe("Only the gateways that can serve this purpose"),
+        need: z.string().trim().min(3).max(300).optional().describe("What the requester needs, in words, to screen for the sensitive tier, for example 'blue badge eligibility from benefits records'")
+      },
+      annotations: { ...READ_ONLY, openWorldHint: false }
+    },
+    async ({ section, purpose, need }) => {
+      const gateways = gatewaysFor(purpose);
+      const all = { outcomes: OUTCOMES, gateways, purposes: PURPOSES, answers: { grades: ANSWERS, disclosureBudget: DISCLOSURE_BUDGET } };
+      const screen = need ? { need, ...screenNeed(need), note: "A first screen on words, not a decision. Sensitive needs go to the custodian for a graded answer under a gateway; open needs are matched against the catalogue." } : undefined;
+      return reply({
+        ok: true,
+        ...REQUEST_ABOUT,
+        ...(purpose ? { purpose, purposeName: PURPOSES[purpose] } : {}),
+        ...(section ? { [section]: all[section] } : all),
+        ...(screen ? { screen } : {})
+      });
     }
   );
 

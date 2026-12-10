@@ -14,6 +14,7 @@
 - exchange_search: Find data exchanges between public sector organisations
 - cda_search: Find candidate critical data assets
 - council_gaps: Find gaps in councils' critical data
+- request_terms: Look up the shared terms for brokering a data request
 
 ## Prompts (MCP)
 - journey-exchanges: map the data exchanges, APIs and standards behind a journey

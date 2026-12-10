@@ -126,6 +126,21 @@ Same source as `cda_search`.
 
 A gap is a missing catalogue record on data.gov.uk, not missing data. Much of this data must never be open.
 
+## `request_terms`
+
+Source: `src/data/request-terms.json`, drafted with AI assistance from the cited legislation and not yet reviewed.
+
+| Field | Direction | Type | Rules | Meaning |
+|---|---|---|---|---|
+| section | in | enum, optional | `outcomes`, `gateways`, `purposes`, `answers` | Return only this part |
+| purpose | in | enum, optional | `P1` to `P7` | Only the gateways that can serve this purpose |
+| need | in | string, optional | 3 to 300 characters | A stated need to screen for the sensitive tier |
+| outcomes[] | out | array | | `id` (`match`, `near-miss`, `gap`, `held`), `label`, `meaning` |
+| gateways[] | out | array | | `id`, `title`, `summary`, `url` (legislation.gov.uk), `purposes[]` |
+| purposes | out | object | | The purposes P1 to P7, as in `cda_search` |
+| answers | out | object | | `grades[]` (`existence`, `yes-no`, `aggregate`, `records`, least to most disclosed) and `disclosureBudget` |
+| screen | out | object | | When `need` is given: `tier` (`open` or `sensitive`), `matched[]` words and a note that this is a screen, not a decision |
+
 ## `standard_explain`: domain filter
 
 | Field | Direction | Type | Rules | Meaning |

@@ -241,6 +241,24 @@ describe("MCP server", () => {
     expect(bad.isError).toBe(true);
   });
 
+  it("request_terms gives outcomes, gateways by purpose, answer grades and a word screen", async () => {
+    const all = data(await client.callTool({ name: "request_terms", arguments: {} }));
+    expect((all.outcomes as { id: string }[]).map((o) => o.id)).toEqual(["match", "near-miss", "gap", "held"]);
+    const gws = all.gateways as { url: string; id: string }[];
+    expect(gws.filter((g) => g.id !== "none").every((g) => g.url.startsWith("https://www.legislation.gov.uk/"))).toBe(true);
+    const fraud = data(await client.callTool({ name: "request_terms", arguments: { purpose: "P7", section: "gateways" } }));
+    expect((fraud.gateways as { id: string }[]).map((g) => g.id)).toEqual(["dea-5-3", "dea-5-4"]);
+    expect(fraud.outcomes).toBeUndefined();
+    const sens = data(await client.callTool({ name: "request_terms", arguments: { need: "Blue Badge eligibility from benefits records" } }));
+    expect((sens.screen as { tier: string; matched: string[] }).tier).toBe("sensitive");
+    expect((sens.screen as { matched: string[] }).matched).toEqual(expect.arrayContaining(["benefit", "blue badge", "eligib"]));
+    // negative tests: whole words only, so "taxi" and "courtyard" do not trip the screen
+    const open = data(await client.callTool({ name: "request_terms", arguments: { need: "taxi ranks and courtyard gritting routes" } }));
+    expect((open.screen as { tier: string }).tier).toBe("open");
+    const bad = await client.callTool({ name: "request_terms", arguments: { purpose: "P9" } });
+    expect(bad.isError).toBe(true);
+  });
+
   it("the critical data asset catalogue holds no email addresses", async () => {
     const { CANDIDATES, COUNCILS, ASSET_TYPES } = await import("../src/lib/cda.js");
     expect(JSON.stringify({ CANDIDATES, COUNCILS, ASSET_TYPES })).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
