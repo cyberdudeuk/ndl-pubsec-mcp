@@ -211,7 +211,7 @@ const estateMap = `<svg class="map" viewBox="0 0 1000 ${mapH}" role="img" aria-l
 
 // --- what each tool is for, by job ---
 // Every tool needs a job here, or the tool filter files it under "Other" (defect D-040, check C-33).
-const JOB = { catalogue_search: "find", dataset_describe: "find", metadata_validate: "check", standard_explain: "explain", term_lookup: "explain", domain_list: "connect", api_search: "find", server_search: "connect", exchange_search: "find", cda_search: "find", council_gaps: "find" };
+const JOB = { catalogue_search: "find", dataset_describe: "find", metadata_validate: "check", standard_explain: "explain", term_lookup: "explain", domain_list: "connect", api_search: "find", server_search: "connect", exchange_search: "find", cda_search: "find", council_gaps: "find", request_terms: "explain" };
 const JOB_NAME = { find: "Find data", check: "Check metadata", explain: "Explain", connect: "Connect", other: "Other" };
 const jobOf = (t) => JOB[t.name] ?? "other";
 

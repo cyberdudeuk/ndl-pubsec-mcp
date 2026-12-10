@@ -76,6 +76,11 @@
       "name": "council_gaps",
       "title": "Find gaps in councils' critical data",
       "description": "For a council or a council asset type, the critical data with no record on data.gov.uk and who is at risk"
+    },
+    {
+      "name": "request_terms",
+      "title": "Look up the shared terms for brokering a data request",
+      "description": "Outcomes (match, near miss, gap, held), legal gateways with legislation links, purposes, answer grades and a sensitive-tier word screen; a reference, brokers nothing"
     }
   ]
 }

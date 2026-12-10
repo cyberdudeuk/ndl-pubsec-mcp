@@ -1,0 +1,170 @@
+{
+  "about": "Shared terms for brokering a request for UK public sector data: how a request ends, the legal gateways that let data move between organisations, the purposes a request can state, the kinds of answer that can be given without handing over records, and a first word screen for needs that touch sensitive data. A reference only: this server brokers nothing, asks no data holder and decides nothing.",
+  "provenance": "Drafted with AI assistance from the cited legislation and not yet reviewed (H0): use as a starting vocabulary, not as legal advice.",
+  "asOf": "2026-12-10",
+  "outcomes": [
+    {
+      "id": "match",
+      "label": "Match",
+      "meaning": "A published dataset meets the need, and its stated terms allow the purpose given."
+    },
+    {
+      "id": "near-miss",
+      "label": "Near miss",
+      "meaning": "A dataset covers part of the need, but its topic, place, period, detail or terms fall short. The shortfall is recorded so the publisher can see what was asked for."
+    },
+    {
+      "id": "gap",
+      "label": "Gap",
+      "meaning": "Nothing found meets the need. Recorded as evidence of demand for publishers and for decisions on which data to invest in."
+    },
+    {
+      "id": "held",
+      "label": "Held",
+      "meaning": "The need touches sensitive data and no lawful basis or accreditation has been shown yet. Nothing is disclosed until it is."
+    }
+  ],
+  "answers": [
+    {
+      "id": "existence",
+      "label": "Exists or not",
+      "discloses": "Whether data of this kind is held and by whom; no contents."
+    },
+    {
+      "id": "yes-no",
+      "label": "Yes or no",
+      "discloses": "One fact confirmed or not (for example, whether someone meets an eligibility rule), without the records behind it."
+    },
+    {
+      "id": "aggregate",
+      "label": "Checked statistics",
+      "discloses": "Counts and statistics checked for disclosure risk before release."
+    },
+    {
+      "id": "records",
+      "label": "Records in a secure setting",
+      "discloses": "Record-level data, used only inside an accredited secure setting, with outputs checked before they leave."
+    }
+  ],
+  "disclosureBudget": "A cap on how many graded answers one requester can receive in a period, so repeated narrow questions cannot piece together a sensitive fact.",
+  "gateways": [
+    {
+      "id": "dea-5-1",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 1",
+      "summary": "Public service delivery: sharing between specified public authorities to improve the well-being of individuals and households. Section 123 of the Data (Use and Access) Act 2025, in force from 12 February 2026, extends it to businesses and charities.",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/1",
+      "purposes": [
+        "P1"
+      ]
+    },
+    {
+      "id": "dea-5-2",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 2",
+      "summary": "Civil registration: sharing information about births, deaths and marriages.",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/2",
+      "purposes": [
+        "P1"
+      ]
+    },
+    {
+      "id": "dea-5-3",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 3",
+      "summary": "Debt owed to the public sector.",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/3",
+      "purposes": [
+        "P7"
+      ]
+    },
+    {
+      "id": "dea-5-4",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 4",
+      "summary": "Fraud against the public sector.",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/4",
+      "purposes": [
+        "P7"
+      ]
+    },
+    {
+      "id": "dea-5-5",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 5",
+      "summary": "Research: de-identified information for accredited researchers and research, accredited by the Statistics Board (UK Statistics Authority).",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/5",
+      "purposes": [
+        "P4",
+        "P5",
+        "P6"
+      ]
+    },
+    {
+      "id": "dea-5-7",
+      "title": "Digital Economy Act 2017, Part 5, Chapter 7",
+      "summary": "Statistics: disclosure to the Statistics Board for official statistics.",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/30/part/5/chapter/7",
+      "purposes": [
+        "P5"
+      ]
+    },
+    {
+      "id": "duaa-123",
+      "title": "Data (Use and Access) Act 2025, section 123",
+      "summary": "Amends section 35 of the Digital Economy Act 2017 so public service delivery sharing can benefit undertakings (businesses and charities). In force from 12 February 2026.",
+      "url": "https://www.legislation.gov.uk/ukpga/2025/18/section/123",
+      "purposes": [
+        "P1"
+      ]
+    },
+    {
+      "id": "nhs-251",
+      "title": "NHS Act 2006, section 251",
+      "summary": "Confidential patient information used without consent where approved, in England and Wales, on the advice of the Confidentiality Advisory Group.",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/41/section/251",
+      "purposes": [
+        "P4",
+        "P6"
+      ]
+    },
+    {
+      "id": "none",
+      "title": "No gateway needed",
+      "summary": "Open data needs no gateway. Sensitive data with no gateway shown is held.",
+      "url": "",
+      "purposes": []
+    }
+  ],
+  "sensitiveWords": [
+    "health",
+    "medical",
+    "patient",
+    "nhs",
+    "gp",
+    "diagnos*",
+    "disab*",
+    "benefit*",
+    "universal credit",
+    "crime",
+    "criminal*",
+    "offend*",
+    "police",
+    "prison",
+    "court",
+    "probation",
+    "defence",
+    "military",
+    "security",
+    "intelligence",
+    "terror*",
+    "child*",
+    "social care",
+    "safeguard*",
+    "tax",
+    "hmrc",
+    "income",
+    "earnings",
+    "biometric*",
+    "ethnic*",
+    "immigra*",
+    "asylum",
+    "blue badge",
+    "eligib*"
+  ]
+}
