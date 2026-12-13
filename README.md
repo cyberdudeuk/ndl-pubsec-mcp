@@ -43,7 +43,7 @@ All tools are read-only. No personal data is read or returned.
 
 Three **MCP prompts** (`journey-exchanges`, `standards-for-a-service`, `check-a-catalogue-record`) give assistants ready-made tasks that chain these tools. They are text that asks; they do not act.
 
-The validator is compiled from the xGov MEM model itself, pinned to upstream commit `d6d9a24`. It agrees with all 32 cases in the model's own test corpus (see [conformance](docs/conformance.md)).
+The validator is compiled from the xGov MEM model itself, pinned to upstream commit `4437a27`. It agrees with all 32 cases in the model's own test corpus (see [conformance](docs/conformance.md)).
 
 ## Use it
 

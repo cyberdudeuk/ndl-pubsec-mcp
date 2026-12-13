@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+8baaadc66698",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+0a636a437a39",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -112,7 +112,7 @@
       "@id": "ndl:tool/metadata_validate",
       "@type": "schema:EntryPoint",
       "schema:name": "metadata_validate",
-      "schema:description": "Check a metadata record against the UK Cross-Government Metadata Exchange Model (xGov MEM, commit d6d9a24). Classes: ContactPoint, DataService, Dataset, Distribution, Organisation. Returns errors (must fix) and warnings (recommended), each with the attribute path.",
+      "schema:description": "Check a metadata record against the UK Cross-Government Metadata Exchange Model (xGov MEM, commit 4437a27). Classes: ContactPoint, DataService, Dataset, Distribution, Organisation. Returns errors (must fix) and warnings (recommended), each with the attribute path.",
       "dct:references": [
         {
           "@id": "ndl:standard/dcat"

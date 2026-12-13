@@ -6,7 +6,7 @@ const rulesOf = (r: ReturnType<typeof validateRecord>) => r.findings.filter((f) 
 
 describe("xGov MEM rule set", () => {
   it("is compiled from the pinned upstream commit", () => {
-    expect(rules.generatedFrom.commit).toMatch(/^d6d9a24/);
+    expect(rules.generatedFrom.commit).toMatch(/^4437a27/);
     expect(CLASS_NAMES).toEqual(expect.arrayContaining(["Dataset", "DataService", "Distribution", "ContactPoint"]));
     expect(rules.enums["OrganisationValues"]?.length).toBeGreaterThan(1000);
   });

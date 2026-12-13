@@ -1,6 +1,6 @@
 # Conformance with the xGov MEM test corpus
 
-Run on 8 November 2026 against `co-cddo/ukgov-metadata-exchange-model` at commit `d6d9a24` (1 June 2026). CI runs it again on every change.
+Run on 13 December 2026 against `co-cddo/ukgov-metadata-exchange-model` at commit `4437a27` (4 December 2026). The two model files are unchanged since the previous pin, `d6d9a24` (1 June 2026). CI runs it again on every change.
 
 **Result: 32 of 32 cases agree.** All 12 valid examples pass, and all 20 invalid examples fail.
 
