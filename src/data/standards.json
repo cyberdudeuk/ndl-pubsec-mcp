@@ -134,7 +134,7 @@
    ],
    "provenance": "S",
    "checked": "2026-11-08",
-   "evidence": "Model content verified: vendored from co-cddo/ukgov-metadata-exchange-model at commit d6d9a24. Endorsement wording is from the published model page as recorded by the owner; page not re-read this session. Not listed in the DSA Standards Catalogue page as read on 8 November 2026."
+   "evidence": "Model content verified: vendored from co-cddo/ukgov-metadata-exchange-model at commit 4437a27 (model files unchanged since d6d9a24). Endorsement wording is from the published model page as recorded by the owner; page not re-read this session. Not listed in the DSA Standards Catalogue page as read on 8 November 2026."
   },
   {
    "id": "uk-gemini",
