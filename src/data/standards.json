@@ -127,7 +127,7 @@
    "purpose": "A common model for describing datasets, data services and distributions so catalogues across government can exchange metadata.",
    "status": "Endorsed for implementation by the Data Standards Authority Steering Board",
    "licence": "Open Government Licence v3.0",
-   "link": "https://co-cddo.github.io/ukgov-metadata-exchange-model/",
+   "link": "https://gds-dtx.github.io/ukgov-metadata-exchange-model/",
    "useWith": [
     "metadata_validate",
     "dataset_describe"
