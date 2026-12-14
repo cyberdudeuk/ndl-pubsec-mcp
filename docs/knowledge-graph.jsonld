@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+8baaadc66698",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+ba37d8587477",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -265,7 +265,7 @@
       "@id": "ndl:standard/xgov-mem",
       "@type": "schema:CreativeWork",
       "schema:name": "UK Cross-Government Metadata Exchange Model (xGov MEM)",
-      "schema:url": "https://co-cddo.github.io/ukgov-metadata-exchange-model/",
+      "schema:url": "https://gds-dtx.github.io/ukgov-metadata-exchange-model/",
       "schema:license": "Open Government Licence v3.0",
       "schema:creativeWorkStatus": "Endorsed for implementation by the Data Standards Authority Steering Board",
       "schema:about": "Data and metadata",
