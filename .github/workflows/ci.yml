@@ -51,7 +51,7 @@ jobs:
         run: npm run check:repo
       - name: Conformance with the xGov MEM test corpus
         run: |
-          git clone https://github.com/co-cddo/ukgov-metadata-exchange-model /tmp/mem
+          git clone https://github.com/gds-dtx/ukgov-metadata-exchange-model /tmp/mem
           git -C /tmp/mem checkout "$(python3 -c "import json;print(json.load(open('vendor/xgov-mem/source.json'))['commit'])")"
           python3 tools/conformance.py /tmp/mem
       - name: Agreement with the official LinkML validator (O-02, defect D-019)
