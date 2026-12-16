@@ -1,6 +1,6 @@
 # ADR 0008: describe the Blind Data pattern and how this server supports it
 
-- Status: proposed
+- Status: accepted (owner merged pull request #60, 16 December 2026)
 - Date: 16 December 2026
 - Decider: repository owner
 
