@@ -5,6 +5,7 @@
 | AI assistant | A chat tool such as Claude, ChatGPT or Copilot that answers questions in everyday language. With an MCP server plugged in, it can look things up in sources it could not reach on its own. |
 | API | Application programming interface: a way for one computer system to ask another for data or to do something, without a person in between. Many government services offer APIs alongside their websites. |
 | API catalogue | A list of APIs with what each does, who provides it and where its documentation is. The UK public sector API catalogue is at api.gov.uk; api_search reads it at a pinned commit. |
+| Blind Data | A pattern for matching a stated need for public sector data with data that could meet it, through a trusted broker, disclosing answers in steps. This server supplies its shared terms (request_terms) and discovery tools; it brokers nothing. See docs/blind-data.md. |
 | Case study | A real exchange of data between public bodies, told with who takes part, what moves, why, and the sources it rests on. Each carries a provenance label. |
 | CKAN | The open-source catalogue software behind data.gov.uk. Its "action API" is what this server calls. |
 | Class | A kind of thing in xGov MEM, for example Dataset or DataService. |

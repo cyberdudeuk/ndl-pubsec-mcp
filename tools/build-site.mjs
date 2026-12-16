@@ -219,7 +219,7 @@ const provName = { V: "Verified at the primary source", S: "Found through search
 const gh = (p) => `${REPO}/blob/main/${p}`;
 const docGroups = [
   { name: "Using it", icon: "people", items: [["User guide", gh("docs/user-guide.md")], ...guide.toolkit.map((k) => [k.title, k.file])] },
-  { name: "Product", icon: "rocket", items: [["Product requirements", gh("docs/prd.md")], ["Data dictionary", gh("docs/data-dictionary.md")], ["Glossary (source)", gh("docs/glossary.md")]] },
+  { name: "Product", icon: "rocket", items: [["Product requirements", gh("docs/prd.md")], ["Blind Data: brokered matching", gh("docs/blind-data.md")], ["Data dictionary", gh("docs/data-dictionary.md")], ["Glossary (source)", gh("docs/glossary.md")]] },
   { name: "Architecture", icon: "map", items: [["Architecture (SAD, HLD and LLD)", gh("docs/architecture.md")], ["Knowledge graph (JSON-LD)", "knowledge-graph.jsonld"]] },
   { name: "Assurance", icon: "shield", items: [["Governance screening", gh("docs/governance.md")], ["Conformance report", gh("docs/conformance.md")], ["Defect register", gh("docs/defect-register.md")], ["Open register", gh("docs/open-register.md")], ["Security policy", gh("SECURITY.md")]] },
   { name: "Decisions", icon: "book", items: adrs.map((d) => [d.title, gh(`docs/adr/${d.file}`)]) },
