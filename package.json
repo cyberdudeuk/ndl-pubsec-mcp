@@ -48,10 +48,10 @@
     "@eslint/js": "10.0.1",
     "@types/node": "26.6.12",
     "bwip-js": "4.11.4",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "qrcode": "1.5.4",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   },
   "engines": {
