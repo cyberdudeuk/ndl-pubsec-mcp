@@ -246,7 +246,7 @@
    "purpose": "A proposed UK profile of DCAT that also describes APIs as data services. Proposed to supersede xGov MEM; not endorsed by any government body.",
    "status": "Proposed, not endorsed",
    "licence": "See the repository",
-   "link": "https://github.com/cyberdudeuk/dcat-ap-uk",
+   "link": "https://github.com/gds-dtx/dcat-ap-uk",
    "useWith": [],
    "provenance": "U",
    "checked": "2026-11-20",

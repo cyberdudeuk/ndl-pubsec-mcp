@@ -379,6 +379,10 @@ describe("page structure (D-025)", () => {
     expect(breakFile("package-lock.json", '"lockfileVersion": 3,', '<<<<<<< HEAD\n  "lockfileVersion": 3,\n=======\n  "lockfileVersion": 3,\n>>>>>>> main').join()).toMatch(/C-47 package-lock\.json: merge conflict markers/);
   });
 
+  it("C-49 catches the old address of a project that moved (D-058)", () => {
+    expect(breakFile("tools/site/ecosystem.json", "https://gds-dtx.github.io/dcat-ap-uk/", "https://cyberdudeuk.github.io/dcat-ap-uk/").join()).toMatch(/C-49 tools\/site\/ecosystem\.json/);
+  });
+
   it("C-48 catches a prose table that would crush on a phone (D-055)", () => {
     expect(breakFile("docs/index.html", '<table class="table--stack"><caption>Defect register', "<table><caption>Defect register").join()).toMatch(/C-48 docs\/index\.html: table "Defect register" lacks table--stack/);
     expect(breakFile("docs/index.html", /<td data-label="Status">/, "<td>").join()).toMatch(/C-48 docs\/index\.html: 1 cell\(s\) in "Defect register" have no data-label/);

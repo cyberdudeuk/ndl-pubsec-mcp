@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+0eddd093e515",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+581be7201cd5",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -363,7 +363,7 @@
       "@id": "ndl:standard/dcat-ap-uk",
       "@type": "schema:CreativeWork",
       "schema:name": "DCAT-AP-UK (proposed UK application profile of DCAT)",
-      "schema:url": "https://github.com/cyberdudeuk/dcat-ap-uk",
+      "schema:url": "https://github.com/gds-dtx/dcat-ap-uk",
       "schema:license": "See the repository",
       "schema:creativeWorkStatus": "Proposed, not endorsed",
       "schema:about": "Data and metadata",
@@ -3250,6 +3250,14 @@
       "schema:name": "D-057",
       "schema:description": "The monthly \"Refresh API catalogue\" run failed on 4 Dec, so no refresh pull request was opened",
       "ndl:check": "C-32 test now breaks whatever date is pinned (`/\"commitDate\": \"[^\"]*\"/`); proven by recompiling the 3 Dec catalogue and running `npm run verify` (139 tests pass; the old test fails on the same data)",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-058",
+      "@type": "schema:Thing",
+      "schema:name": "D-058",
+      "schema:description": "The site and the server directory linked four projects at their old cyberdudeuk addresses, whose published sites return 404",
+      "ndl:check": "The links use the gds-dtx addresses; C-49 fails if an old one returns to the pages or their data",
       "ndl:status": "Fixed"
     }
   ]
