@@ -5,7 +5,7 @@
     {
       "id": "dcat-ap-uk",
       "title": "DCAT-AP-UK MCP server",
-      "repository": "https://github.com/cyberdudeuk/dcat-ap-uk",
+      "repository": "https://github.com/gds-dtx/dcat-ap-uk",
       "path": "integrations/mcp",
       "commit": "070db5d863844f1d934df5b9d6f53d06632252a5",
       "transport": "stdio, runs locally",

@@ -241,6 +241,13 @@ export function checkRepo(root) {
       if (!/@media \(max-width: 600px\) \{\s*\.table--stack thead/.test(t)) problems.push(`C-48 ${f}: the stacking rule for prose tables is missing`);
     }
   }
+  // C-49 (defect D-058): links to projects that moved to gds-dtx on 9 December 2026 use the new address, because GitHub
+  // does not redirect Pages sites. Checked in the published pages and the data they are built from.
+  for (const f of ["tools/site/ecosystem.json", "src/data/servers.json", "src/data/standards.json", "docs/index.html", "docs/ecosystem.html"]) {
+    const t = existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "";
+    const old = t.match(/https:\/\/(?:cyberdudeuk\.github\.io|github\.com\/cyberdudeuk)\/(?:dam-capability-playbooks|dam-policy-explorer|dcat-ap-uk|dsit-aoc-2026|github-repos-asset-catalogue)\b/);
+    if (old) problems.push(`C-49 ${f}: links the old address of a moved project: ${old[0]}`);
+  }
   // C-06 (defect D-006): every defect in the register names an existing check
   const reg = existsSync(join(root, "docs", "defect-register.md")) ? readFileSync(join(root, "docs", "defect-register.md"), "utf8") : "";
   for (const row of reg.split("\n").filter((l) => /^\| D-\d{3}/.test(l))) {
@@ -510,5 +517,5 @@ if (isMain) {
     console.error(`\n${problems.length} repository check(s) failed`);
     process.exit(1);
   }
-  console.log("repository checks passed (C-01 to C-48)");
+  console.log("repository checks passed (C-01 to C-49)");
 }
