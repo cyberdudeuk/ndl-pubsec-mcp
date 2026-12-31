@@ -12,7 +12,7 @@
       "@type": "schema:SoftwareSourceCode",
       "schema:name": "NDL PubSec MCP",
       "schema:version": "0.4.0",
-      "schema:identifier": "ndl-pubsec-mcp@0.4.0+581be7201cd5",
+      "schema:identifier": "ndl-pubsec-mcp@0.4.0+9c4af8d3e742",
       "schema:codeRepository": "https://github.com/cyberdudeuk/ndl-pubsec-mcp",
       "dct:conformsTo": [
         {
@@ -3258,6 +3258,14 @@
       "schema:name": "D-058",
       "schema:description": "The site and the server directory linked four projects at their old cyberdudeuk addresses, whose published sites return 404",
       "ndl:check": "The links use the gds-dtx addresses; C-49 fails if an old one returns to the pages or their data",
+      "ndl:status": "Fixed"
+    },
+    {
+      "@id": "ndl:defect/D-059",
+      "@type": "schema:Thing",
+      "schema:name": "D-059",
+      "schema:description": "`npm audit --audit-level=low` failed on Dependabot's typescript-eslint update (#68): 10 moderate advisories, all from minimatch, in lint tooling only",
+      "ndl:check": "C-11 caught it, as designed; override raised to 11.0.31, typescript-eslint 8.79.0",
       "ndl:status": "Fixed"
     }
   ]
