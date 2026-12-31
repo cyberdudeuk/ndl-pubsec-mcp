@@ -17,6 +17,7 @@
 
 ### Fixed
 
+- `minimatch` 11.0.31 and typescript-eslint 8.79.0 clear 10 moderate advisories in the lint tooling, which had blocked Dependabot #68 (D-059).
 - Links to four projects that moved to gds-dtx on 9 December 2026 use their new addresses (D-058, C-49).
 - vitest moves from 5.1.0 to 5.1.2, replacing Dependabot #43 (5.1.1). That pull request could never build: a merge of `main` into it kept both sides of a conflict in `package.json` and `package-lock.json`, so neither was valid JSON and `npm ci` reported the lockfile as missing. 5.1.1 itself cannot be installed alongside its optional peer at 5.1.2. Check C-47 now fails on a manifest or lockfile that does not parse, keeps conflict markers, lists a dependency twice or disagrees with the other (D-054).
 - On a phone, the defect register and the component table no longer squeeze each column to a few letters, breaking words mid-way: below 600 px each row becomes a card with its column names shown, and above it no column is narrower than its words. The visual inspection now fails when a word does not fit its column, and check C-48 keeps both tables stacking (D-055).
